@@ -1,0 +1,19 @@
+TASKES OF RESTFULL API 
+
+-> GET /users - HTML FORM  ==> DONE
+-> GET /API/users - LIST AL JSON USERS FORMAT  ==> DONE
+
+
+-> GET /API/users/1 - user of id 1   ==> DONE
+-> GET /API/users/2 - user of id 2  ==> DONE
+
+Dynamic path parameter 
+GET / api/users/:id
+:id -> variable | Dynamic routes 
+
+
+->POST /API/user => create new users 
+
+-> PATCH /API/users/1  -> edit the user of id 1
+
+-> DELETE /API/users / 1 -> delete the user of id 1 

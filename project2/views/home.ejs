@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL SHORTENER APP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      background-color: rgb(93, 92, 117);
+    }
+
+    .logo {
+      max-width: 120px;
+      margin-bottom: 10px;
+    }
+
+    input,
+    button {
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 80%;
+    }
+
+    th,
+    td {
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+
+<body>
+  <fieldset>
+    <legend>
+        
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQq9C3AUt5PXdVN11rDaJfTMLBo0njGOo8v0P4CKcBCp3-PFnpfdJqNZH5XwAmymj7CTyc&usqp=CAU" alt="Logo" class="logo" />
+
+    </legend>
+
+    
+    <h1>URL SHORTENER APP</h1>
+
+    <% if (locals.id) { %>
+      <p>URL GENERATED: http://localhost:8001/url/<%= id %></p>
+    <% } %>
+
+    <div>
+      <form method="POST" action="/url">
+        <label for="url">Enter the original URL:</label><br>
+        <input type="text" name="url" id="url" placeholder="http://example.com" required /><br>
+        <button type="submit">Generate URL</button>
+      </form>
+    </div>
+
+    <div>
+      <% if (locals.urls && urls.length > 0) { %>
+        <table>
+          <thead>
+            <tr>
+              <th>S. No.</th>
+              <th>Short ID</th>
+              <th>Redirect URL</th>
+              <th>Clicks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% urls.forEach((url, index) => { %>
+              <tr>
+                <td><%= index + 1 %></td>
+                <td><%= url.shortId %></td>
+                <td><%= url.redirectUrl %></td>
+                <td><%= url.visitHistory ? url.visitHistory.length : 0 %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </fieldset>
+</body>
+
+</html>

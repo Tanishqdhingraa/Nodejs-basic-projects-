@@ -1,0 +1,6 @@
+TO DO STEPS  
+->Schema
+-> Define the structure 
+-> Schema - Modal 
+-> Using model we do Crud operations 
+
